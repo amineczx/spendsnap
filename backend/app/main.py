@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.database import Base, make_engine
 from app.routers import auth, expenses, health, receipts, stats
-from app.seed import seed_demo_user
+from app.seed import seed_demo_expenses, seed_demo_user
 
 
 def create_app(database_url: str | None = None) -> FastAPI:
@@ -18,6 +18,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         app.state.engine = engine
         Base.metadata.create_all(engine)
         seed_demo_user(engine, settings)
+        if settings.seed_demo_data:
+            seed_demo_expenses(engine, settings)
         yield
         engine.dispose()
 
