@@ -1,0 +1,17 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment
+.env
+
+# Flutter / Dart
+build/
+.dart_tool/
+.flutter-plugins*
+
+# Uploaded files
+uploads/
