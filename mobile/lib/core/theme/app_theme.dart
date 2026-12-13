@@ -1,5 +1,20 @@
 import 'package:flutter/material.dart';
 
+/// Status colours, always shown with an icon or a label.
+abstract final class AppColors {
+  static bool _dark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  static Color good(BuildContext context) =>
+      _dark(context) ? const Color(0xFF4CC96A) : const Color(0xFF0B7A24);
+
+  static Color warning(BuildContext context) =>
+      _dark(context) ? const Color(0xFFFBB315) : const Color(0xFFC25E00);
+
+  static Color critical(BuildContext context) =>
+      _dark(context) ? const Color(0xFFEB6263) : const Color(0xFFC62828);
+}
+
 abstract final class AppTheme {
   static const seed = Color(0xFF1B7F4B);
 

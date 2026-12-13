@@ -1,66 +1,112 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/states.dart';
 import '../../auth/bloc/auth_bloc.dart';
+import '../../expenses/view/expense_tile.dart';
+import '../bloc/home_bloc.dart';
+import '../data/home_repository.dart';
+import 'budget_card.dart';
+import 'week_chart.dart';
 
-/// Placeholder until the expense screens exist.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
+  Future<void> _refresh(BuildContext context) {
+    final done = Completer<void>();
+    context.read<HomeBloc>().add(HomeRequested(done));
+    return done.future;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final user = context.watch<AuthBloc>().state.user;
-    // The router leaves this page right after the logout.
-    if (user == null) return const Scaffold();
-    final theme = Theme.of(context);
-    final budget = user.monthlyBudget;
-    final money = NumberFormat.currency(locale: 'fr_FR', symbol: user.currency);
+    final name = context.select((AuthBloc bloc) => bloc.state.user?.name);
     return Scaffold(
-      appBar: AppBar(title: const Text('SpendSnap')),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      children: [
-                        Text(
-                          'Bonjour, ${user.name}',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.headlineSmall,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(user.email),
-                        const SizedBox(height: 16),
-                        Text(
-                          budget == null
-                              ? 'Budget mensuel non défini'
-                              : 'Budget mensuel : ${money.format(budget)}',
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.tonalIcon(
-                  onPressed: () =>
-                      context.read<AuthBloc>().add(const AuthLogoutRequested()),
-                  icon: const Icon(Icons.logout),
-                  label: const Text('Se déconnecter'),
-                ),
-              ],
-            ),
+      appBar: AppBar(
+        title: Text(name == null ? 'SpendSnap' : 'Bonjour, $name'),
+        actions: [
+          // Pull to refresh is not obvious with a mouse.
+          IconButton(
+            tooltip: 'Actualiser',
+            onPressed: () =>
+                context.read<HomeBloc>().add(const HomeRequested()),
+            icon: const Icon(Icons.refresh),
           ),
-        ),
+        ],
+      ),
+      body: BlocConsumer<HomeBloc, HomeState>(
+        listenWhen: (_, state) => state.error != null && state.data != null,
+        listener: (context, state) => showMessage(context, state.error!),
+        builder: (context, state) {
+          final data = state.data;
+          if (data == null) {
+            return state.error == null
+                ? const Skeleton(heights: [150, 170, 64, 64, 64])
+                : MessageView.error(
+                    state.error!,
+                    onAction: () => _refresh(context),
+                  );
+          }
+          return RefreshIndicator(
+            onRefresh: () => _refresh(context),
+            child: LayoutBuilder(
+              builder: (context, constraints) => ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: pagePadding(constraints.maxWidth),
+                children: _content(context, data),
+              ),
+            ),
+          );
+        },
       ),
     );
+  }
+
+  List<Widget> _content(BuildContext context, HomeData data) {
+    final stats = data.stats;
+    return [
+      BudgetCard(
+        month: stats.month,
+        total: stats.total,
+        budget: stats.budget,
+        currency: stats.currency,
+        onSetBudget: () => context.go('/profile'),
+      ),
+      const SizedBox(height: 8),
+      WeekChart(data.week, currency: stats.currency),
+      const SizedBox(height: 16),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Dernières dépenses',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          TextButton(
+            onPressed: () => context.go('/expenses'),
+            child: const Text('Voir tout'),
+          ),
+        ],
+      ),
+      if (data.recent.isEmpty)
+        const Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Aucune dépense pour le moment. Scannez votre premier reçu.',
+            textAlign: TextAlign.center,
+          ),
+        )
+      else
+        for (final expense in data.recent)
+          ExpenseTile(
+            expense: expense,
+            showDate: true,
+            onTap: () => context.push('/expenses/${expense.id}'),
+          ),
+    ];
   }
 }

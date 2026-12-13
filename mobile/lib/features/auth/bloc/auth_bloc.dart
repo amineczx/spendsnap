@@ -35,6 +35,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(const AuthState.unauthenticated());
       }
     });
+    on<AuthUserUpdated>((event, emit) {
+      if (state.status == AuthStatus.authenticated) {
+        emit(AuthState.authenticated(event.user));
+      }
+    });
     on<_AuthSessionExpired>(
       (event, emit) => emit(
         const AuthState.unauthenticated(

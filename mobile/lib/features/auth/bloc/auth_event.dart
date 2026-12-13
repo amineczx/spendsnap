@@ -45,6 +45,16 @@ final class AuthErrorCleared extends AuthEvent {
   const AuthErrorCleared();
 }
 
+/// The profile was changed elsewhere in the app.
+final class AuthUserUpdated extends AuthEvent {
+  const AuthUserUpdated(this.user);
+
+  final User user;
+
+  @override
+  List<Object?> get props => [user];
+}
+
 final class _AuthSessionExpired extends AuthEvent {
   const _AuthSessionExpired();
 }
