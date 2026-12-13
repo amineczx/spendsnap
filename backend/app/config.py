@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     demo_email: str = "demo@spendsnap.dev"
     demo_password: str = "demo1234"
     demo_name: str = "Compte Démo"
+    upload_dir: str = "uploads"
+    max_upload_bytes: int = 5 * 1024 * 1024
 
 
 @lru_cache
