@@ -15,3 +15,13 @@ build/
 
 # Uploaded files
 uploads/
+
+# Generated receipts: only a few examples and the true values are kept
+backend/samples/*
+!backend/samples/truth.json
+!backend/samples/receipt_01.png
+!backend/samples/receipt_03.png
+!backend/samples/receipt_06.png
+!backend/samples/receipt_08.png
+!backend/samples/receipt_10.png
+!backend/samples/receipt_11.png

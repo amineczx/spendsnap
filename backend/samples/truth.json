@@ -1,0 +1,302 @@
+[
+  {
+    "file": "receipt_01.png",
+    "merchant": "Marjane",
+    "date": "2026-11-01",
+    "subtotal": 230.6,
+    "vat": 46.12,
+    "total": 276.72,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_02.png",
+    "merchant": "Carrefour",
+    "date": "2026-09-12",
+    "subtotal": 12.2,
+    "vat": 2.44,
+    "total": 14.64,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_03.png",
+    "merchant": "BIM",
+    "date": "2026-08-06",
+    "subtotal": 34.6,
+    "vat": 6.92,
+    "total": 41.52,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_04.png",
+    "merchant": "Label'Vie",
+    "date": "2026-08-05",
+    "subtotal": 148.3,
+    "vat": 29.66,
+    "total": 177.96,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_05.png",
+    "merchant": "Acima",
+    "date": "2026-11-01",
+    "subtotal": 172.5,
+    "vat": 34.5,
+    "total": 207.0,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_06.png",
+    "merchant": "Café Atlas",
+    "date": "2026-10-11",
+    "subtotal": 16.0,
+    "vat": 3.2,
+    "total": 19.2,
+    "currency": "MAD",
+    "category": "Restaurant et Café"
+  },
+  {
+    "file": "receipt_07.png",
+    "merchant": "Restaurant Dar Zitoun",
+    "date": "2026-11-20",
+    "subtotal": 50.8,
+    "vat": 10.16,
+    "total": 60.96,
+    "currency": "MAD",
+    "category": "Restaurant et Café"
+  },
+  {
+    "file": "receipt_08.png",
+    "merchant": "Station Afriquia",
+    "date": "2026-08-09",
+    "subtotal": 41.2,
+    "vat": 8.24,
+    "total": 49.44,
+    "currency": "MAD",
+    "category": "Transport et Carburant"
+  },
+  {
+    "file": "receipt_09.png",
+    "merchant": "Station Shell",
+    "date": "2026-07-10",
+    "subtotal": 266.2,
+    "vat": 53.24,
+    "total": 319.44,
+    "currency": "MAD",
+    "category": "Transport et Carburant"
+  },
+  {
+    "file": "receipt_10.png",
+    "merchant": "Pharmacie Al Amal",
+    "date": "2026-10-25",
+    "subtotal": 124.7,
+    "vat": 24.94,
+    "total": 149.64,
+    "currency": "MAD",
+    "category": "Santé"
+  },
+  {
+    "file": "receipt_11.png",
+    "merchant": "Inwi",
+    "date": "2026-11-17",
+    "subtotal": 181.2,
+    "vat": 36.24,
+    "total": 217.44,
+    "currency": "MAD",
+    "category": "Télécom"
+  },
+  {
+    "file": "receipt_12.png",
+    "merchant": "Maroc Telecom",
+    "date": "2026-11-27",
+    "subtotal": 70.9,
+    "vat": 14.18,
+    "total": 85.08,
+    "currency": "MAD",
+    "category": "Télécom"
+  },
+  {
+    "file": "receipt_13.png",
+    "merchant": "Decathlon",
+    "date": "2026-08-24",
+    "subtotal": 664.2,
+    "vat": 132.84,
+    "total": 797.04,
+    "currency": "MAD",
+    "category": "Shopping"
+  },
+  {
+    "file": "receipt_14.png",
+    "merchant": "LC Waikiki",
+    "date": "2026-08-12",
+    "subtotal": 345.2,
+    "vat": 69.04,
+    "total": 414.24,
+    "currency": "MAD",
+    "category": "Shopping"
+  },
+  {
+    "file": "receipt_15.png",
+    "merchant": "Megarama",
+    "date": "2026-06-08",
+    "subtotal": 20.6,
+    "vat": 4.12,
+    "total": 24.72,
+    "currency": "MAD",
+    "category": "Loisirs"
+  },
+  {
+    "file": "receipt_16.png",
+    "merchant": "Boulangerie Nour",
+    "date": "2026-07-14",
+    "subtotal": 41.7,
+    "vat": 8.34,
+    "total": 50.04,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_17.png",
+    "merchant": "Librairie Al Qalam",
+    "date": "2026-09-01",
+    "subtotal": 127.4,
+    "vat": 25.48,
+    "total": 152.88,
+    "currency": "MAD",
+    "category": "Autre"
+  },
+  {
+    "file": "receipt_18.png",
+    "merchant": "Marjane",
+    "date": "2026-07-11",
+    "subtotal": 111.9,
+    "vat": 22.38,
+    "total": 134.28,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_19.png",
+    "merchant": "Carrefour",
+    "date": "2026-07-02",
+    "subtotal": 111.6,
+    "vat": 22.32,
+    "total": 133.92,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_20.png",
+    "merchant": "BIM",
+    "date": "2026-10-03",
+    "subtotal": 52.5,
+    "vat": 10.5,
+    "total": 63.0,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_21.png",
+    "merchant": "Label'Vie",
+    "date": "2026-06-26",
+    "subtotal": 57.6,
+    "vat": 11.52,
+    "total": 69.12,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_22.png",
+    "merchant": "Acima",
+    "date": "2026-08-22",
+    "subtotal": 81.3,
+    "vat": 16.26,
+    "total": 97.56,
+    "currency": "MAD",
+    "category": "Courses"
+  },
+  {
+    "file": "receipt_23.png",
+    "merchant": "Café Atlas",
+    "date": "2026-10-05",
+    "subtotal": 91.6,
+    "vat": 18.32,
+    "total": 109.92,
+    "currency": "MAD",
+    "category": "Restaurant et Café"
+  },
+  {
+    "file": "receipt_24.png",
+    "merchant": "Restaurant Dar Zitoun",
+    "date": "2026-11-05",
+    "subtotal": 293.5,
+    "vat": 58.7,
+    "total": 352.2,
+    "currency": "MAD",
+    "category": "Restaurant et Café"
+  },
+  {
+    "file": "receipt_25.png",
+    "merchant": "Station Afriquia",
+    "date": "2026-12-01",
+    "subtotal": 212.2,
+    "vat": 42.44,
+    "total": 254.64,
+    "currency": "MAD",
+    "category": "Transport et Carburant"
+  },
+  {
+    "file": "receipt_26.png",
+    "merchant": "Station Shell",
+    "date": "2026-09-02",
+    "subtotal": 173.7,
+    "vat": 34.74,
+    "total": 208.44,
+    "currency": "MAD",
+    "category": "Transport et Carburant"
+  },
+  {
+    "file": "receipt_27.png",
+    "merchant": "Pharmacie Al Amal",
+    "date": "2026-11-10",
+    "subtotal": 190.5,
+    "vat": 38.1,
+    "total": 228.6,
+    "currency": "MAD",
+    "category": "Santé"
+  },
+  {
+    "file": "receipt_28.png",
+    "merchant": "Inwi",
+    "date": "2026-10-05",
+    "subtotal": 130.8,
+    "vat": 26.16,
+    "total": 156.96,
+    "currency": "MAD",
+    "category": "Télécom"
+  },
+  {
+    "file": "receipt_29.png",
+    "merchant": "Maroc Telecom",
+    "date": "2026-07-07",
+    "subtotal": 172.7,
+    "vat": 34.54,
+    "total": 207.24,
+    "currency": "MAD",
+    "category": "Télécom"
+  },
+  {
+    "file": "receipt_30.png",
+    "merchant": "Decathlon",
+    "date": "2026-06-07",
+    "subtotal": 476.1,
+    "vat": 95.22,
+    "total": 571.32,
+    "currency": "MAD",
+    "category": "Shopping"
+  }
+]
