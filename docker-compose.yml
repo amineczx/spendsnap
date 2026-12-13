@@ -1,0 +1,55 @@
+name: spendsnap
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-spendsnap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spendsnap}
+      POSTGRES_DB: ${POSTGRES_DB:-spendsnap}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-spendsnap}:${POSTGRES_PASSWORD:-spendsnap}@postgres:5432/${POSTGRES_DB:-spendsnap}
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-10080}
+      CORS_ORIGINS: '["http://localhost:${WEB_PORT:-4204}"]'
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@spendsnap.dev}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo1234}
+      DEMO_NAME: ${DEMO_NAME:-Compte Démo}
+    ports:
+      - "127.0.0.1:${API_PORT:-8084}:8084"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  web:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:${WEB_PORT:-4204}:80"
+    volumes:
+      # Parent folder mounted so that rebuilding build/web stays visible
+      - ./mobile/build:/srv/build:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  pgdata:
+  uploads:
